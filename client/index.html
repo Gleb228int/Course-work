@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Media Hub</title>
+    <script>
+      // Виконується ДО завантаження React: одразу застосовуємо збережену тему і розмір шрифту,
+      // щоб під час відкриття сайту не було «спалаху» світлої теми. Повна логіка – у SettingsContext.jsx.
+      try {
+        var saved = JSON.parse(localStorage.getItem('mediahub_settings')) || {};
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved.theme === 'dark' || ((saved.theme === 'system' || !saved.theme) && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+        var sizes = { small: '14px', medium: '16px', large: '18px' };
+        if (sizes[saved.fontSize]) document.documentElement.style.fontSize = sizes[saved.fontSize];
+      } catch (error) {
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

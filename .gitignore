@@ -1,0 +1,19 @@
+# Залежності (відновлюються командою npm install)
+node_modules/
+
+# Секрети і локальні налаштування – до репозиторію не потрапляють (шаблон: server/.env.example)
+.env
+
+# Результати збирання і звіти тестів
+dist/
+client/test-results/
+client/playwright-report/
+
+# Завантажені користувачами зображення (саму теку зберігаємо через .gitkeep)
+server/uploads/*
+!server/uploads/.gitkeep
+
+# Системне сміття
+.DS_Store
+Thumbs.db
+*.log

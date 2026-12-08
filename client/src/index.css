@@ -1,0 +1,41 @@
+@import 'tailwindcss';
+
+/* Темна тема вмикається класом .dark на <html>, а не системним налаштуванням, щоб її можна було
+   перемикати вручну.
+*/
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Акцентний колір – у CSS-змінних: налаштування змінюють значення, класи bg-accent, text-accent-fg
+   підхоплюють його автоматично.
+*/
+@theme {
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+}
+
+:root {
+  --accent: #18181b;
+  --accent-fg: #ffffff;
+  /* Налаштування змінюють базовий розмір (14 / 16 / 18px), і всі розміри в rem масштабуються
+     пропорційно.
+  */
+  font-size: 16px;
+  color-scheme: light;
+}
+
+:root.dark {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-zinc-50 text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+@layer components {
+  .btn-primary {
+    @apply rounded-lg bg-accent font-semibold text-accent-fg transition-opacity hover:opacity-85;
+    @apply disabled:cursor-not-allowed disabled:bg-zinc-300 disabled:text-zinc-500 disabled:opacity-100;
+    @apply dark:disabled:bg-zinc-700 dark:disabled:text-zinc-400;
+  }
+}

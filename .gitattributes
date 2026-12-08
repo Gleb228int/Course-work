@@ -1,0 +1,6 @@
+# Усі текстові файли зберігаються в репозиторії з переведеннями рядків LF (як у Linux/macOS)
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.docx binary
